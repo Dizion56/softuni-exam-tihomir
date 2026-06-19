@@ -1,2 +1,2 @@
 This file contains the configuration for this project
-Introducing critical bug here
+Fixing critical bug here
