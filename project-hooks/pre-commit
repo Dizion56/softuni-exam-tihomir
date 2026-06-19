@@ -1,0 +1,21 @@
+#!/bin/sh
+
+# Get commit message
+commit_msg=$(cat .git/COMMIT_EDITMSG)
+
+# Check format: TASK-123: message
+echo "$commit_msg" | grep -E "^TASK-[0-9]+:" > /dev/null
+if [ $? -ne 0 ]; then
+  echo "Commit message must follow TASK-123: format"
+  exit 1
+fi
+
+# Do format check
+python3 -m pip install ruff
+python3 -m ruff format .
+if [ $? -ne 0 ]; then
+  echo "Code formatting check failed"
+  exit 1
+fi
+
+echo "Pre-commit checks passed"

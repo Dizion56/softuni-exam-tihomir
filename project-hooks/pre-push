@@ -1,0 +1,15 @@
+#!/bin/sh
+
+echo "Running pre push hook...."
+
+python3 -m pip install pytest
+# Run unit tests
+python3 -m pytest
+
+if [ $? -ne 0 ]; then
+  echo "Tests failed. Push blocked."
+  exit 1
+fi
+
+echo "All tests passed"
+exit 0
